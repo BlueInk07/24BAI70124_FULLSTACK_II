@@ -1,45 +1,79 @@
-import { useState } from 'react'
-//COUNTER SPA------------------------
-// import Counter from "./Projects/Counterapp/counter";
+import { useState, useEffect } from "react";
+import Navbar from "./Projects/Experiment_01/Navbar";
+import Dashboard from "./Projects/Experiment_01/Dashboard";
+import UserContext from "./Projects/Experiment_01/UserContext";
+export default function App() {
 
-// function App() {
-//   return <Counter />;
-// }
-// export default App
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [program, setProgram] = useState("");
+  const [enrolledCount, setEnrolledCount] = useState(0);
 
-//STOPWATCH SPA-----------------
 
-// import Stopwatch from "./Projects/Stopwatch/stwatch";
+  useEffect(() => {
 
-// function App() {
-//   return <Stopwatch />;
-// }
+    console.log(
+      `Enrollment updated. Total courses: ${enrolledCount}`
+    );
 
-// export default App;
+  }, [enrolledCount]);
 
-//TODO SPA----------------------------
-// import Todo from "./Projects/To_do_list/todo";
+  const user = {
+    name,
+    email,
+    program,
+  };
 
-// function App() {
-//   return <Todo />;
-// }
+  return (
+    <div>
 
-// export default App;
+      <h1>SkillNest</h1>
 
-//Currency SPA------------------------------
-// import Currency from "./Projects/Currency_cnvt/currency";
+      <input
+        type="text"
+        placeholder="Enter Name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
 
-// function App() {
-//   return <Currency />;
-// }
+      <br /><br />
 
-// export default App;
+      <input
+        type="email"
+        placeholder="Enter Email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+      />
 
-//Bg change SPA-----------------
-import Bg from "./Projects/Bg_change/bg";
+      <br /><br />
 
-function App() {
-  return <Bg />;
+      <input
+        type="text"
+        placeholder="Enter Program"
+        value={program}
+        onChange={(e) => setProgram(e.target.value)}
+      />
+
+      <br /><br />
+      {/* 
+      <Navbar />
+
+      <Dashboard user={user} /> */}
+
+      <UserContext.Provider
+        value={{
+          user,
+          enrolledCount,
+          setEnrolledCount,
+        }}
+      >
+
+        <Navbar />
+
+        <Dashboard />
+
+      </UserContext.Provider>
+
+    </div>
+  );
 }
-
-export default App;
